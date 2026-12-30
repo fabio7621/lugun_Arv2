@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff1d4">
+  <title>鹿港渡海記｜渡海來臺</title>
+  <meta name="description" content="從泉州蚶江啟程，向發照官聲請渡臺照單，登上三桅商船，探訪臺灣鹿仔港。">
+  <link rel="icon" href="assets/junk.svg">
+  <link rel="stylesheet" href="style.css?v=93594b738f">
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1Zm0 0v14"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3M8 21H5q-2 0-2-2v-3M3 12h18"/></symbol>
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8.5 6h7m-7 4h7m-7 4h2"/><path d="M12 14h4v4h-4z"/></symbol>
+    <symbol id="portrait" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5"/><circle cx="12" cy="9.5" r="3"/><path d="M7.5 17.5a4.5 4 0 0 1 9 0"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="stamp" viewBox="0 0 24 24"><path d="M9 6a3 3 0 1 1 6 0c0 1.5-1.2 3-1.2 4.7S15 13 17 13h1a2 2 0 0 1 2 2v3H4v-3a2 2 0 0 1 2-2h1c2 0 3.2-.7 3.2-2.3S9 7.5 9 6zM5 21h14"/></symbol>
+    <symbol id="boat" viewBox="0 0 24 24"><path d="M11 2v12H3c5-4 7-10 8-12Zm3 2v10h7zM2 17h20l-3 4H5z"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="camera-icon" viewBox="0 0 24 24"><path d="M9 4h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="box" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1q4-3 8 0t8 0v10q-4 3-8 0t-8 0"/></symbol>
+    <symbol id="pier" viewBox="0 0 32 26"><path d="M2 21q3 3 7 0t7 0 7 0 7 0M8 17V4h5v13M3 8h5m6 0h6l8 5v4M2 13h6m6 0h14M4 17v-4M19 17v-4m6-7V2m-3 2h6"/></symbol>
+    <symbol id="deck" viewBox="0 0 32 26"><path d="m2 24 7-13h14l7 13zm14-13v13M8 24l5-13m11 13-5-13M10 4v7m12-7v7M6 8l4-3h12l4 3M6 5v10m20-10v10M16 2v7"/></symbol>
+    <symbol id="bow" viewBox="0 0 32 26"><path d="M2 21q3 3 7 0t7 0 7 0 7 0M6 18 3 7l13 5 13-5-3 11M16 12v7M8 8V5h16v3M16 5V1"/><circle cx="10" cy="14" r="1.3"/><circle cx="22" cy="14" r="1.3"/></symbol>
+    <symbol id="helm" viewBox="0 0 32 26"><circle cx="16" cy="13" r="9"/><circle cx="16" cy="13" r="2.8"/><path d="M16 1v9m0 6v9M4 13h9m6 0h9M7.5 4.5l6.5 6.5m4 4 6.5 6.5m-17 0L14 15m4-4 6.5-6.5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+  </defs></svg>
+  <main>
+    <section id="home" class="screen paper" aria-label="港口主畫面">
+      <div class="landscape"></div>
+      <header class="masthead">
+        <div class="brand"><img src="assets/junk.svg" alt="">鹿港渡海記</div>
+        <nav aria-label="港口選單">
+          <button id="wallet" hidden><svg><use href="#ticket"/></svg>我的照單</button>
+          <button id="audio" aria-pressed="false" aria-label="潮聲" title="開啟潮聲"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span>潮聲</span></button>
+          <button id="guide" aria-label="遊玩說明"><svg><use href="#book"/></svg><span>遊玩說明</span></button>
+        </nav>
+      </header>
+      <div class="invitation">
+        <div class="date"><span>乾隆五十年</span>三月初八日</div>
+        <h1><img src="assets/title.webp" alt="渡海來臺"><span class="seal" aria-hidden="true">鹿港</span></h1>
+        <div class="route"><span>泉州蚶江</span><span class="crossing"><i></i><img src="assets/junk.svg" alt="至"><i></i></span><span>臺灣鹿仔港</span></div>
+      </div>
+      <div class="start">
+          <button id="start" class="primary"><svg><use href="#scan"/></svg>掃描發照官<svg class="go"><use href="#next"/></svg></button>
+          <button id="board" class="primary" hidden><svg><use href="#boat"/></svg>登船<svg class="go"><use href="#next"/></svg></button>
+          <button id="meet" class="link">免掃描體驗<svg><use href="#next"/></svg></button>
+          <button id="tour" class="link" hidden>直接看 3D 商船<svg><use href="#next"/></svg></button>
+      </div>
+      <div class="sidekick">
+        <img class="mascot" src="assets/guide.webp" alt="">
+        <span class="speech" id="line">客倌，渡海得先領照！</span>
+      </div>
+    </section>
+    <section id="camera" class="screen dark" hidden aria-label="掃描發照官">
+      <video id="feed" playsinline muted autoplay></video>
+      <div class="shade"></div>
+      <button class="back float" data-home><svg><use href="#back"/></svg>返回港口</button>
+      <div class="finder"><div class="frame"><i></i><i></i><i></i><i></i></div></div>
+      <div class="scan-note">
+        <h2 id="scan-status" role="status">正在開啟相機</h2>
+        <p id="scan-tip">請允許使用相機，將發照官圖卡對準框內。</p>
+        <button id="retry" class="primary" hidden>再試一次</button>
+        <div class="scan-links">
+          <button id="target"><svg><use href="#portrait"/></svg>查看圖卡</button>
+          <button id="skip">免掃描體驗<svg><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="encounter" class="screen paper" hidden aria-labelledby="who">
+      <button class="back" data-home><svg><use href="#back"/></svg>返回港口</button>
+      <div class="conversation">
+        <div class="illustration"><img id="official" src="assets/official.webp" alt="紅頂官帽、藍袍繡鶴的發照官遞出照單"></div>
+        <div class="script">
+          <div class="date" id="encounter-type">泉州蚶江</div>
+          <h2 id="who">海口發照官</h2>
+          <p class="speech">這位客倌，要往鹿仔港去？<br>題個名，待我用印，<br>就能登船啦！</p>
+          <button class="primary" id="apply"><svg><use href="#stamp"/></svg>聲請渡照</button>
+        </div>
+      </div>
+    </section>
+    <section id="papers" class="screen paper" hidden aria-label="渡臺照單"></section>
+    <section id="boarding" class="screen paper" hidden aria-labelledby="board-title">
+      <button class="back" data-home><svg><use href="#back"/></svg>返回港口</button>
+      <div class="instructions">
+        <div class="date"><svg><use href="#flag"/></svg>登船準備</div>
+        <svg class="plane" viewBox="0 0 220 130" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 96 80 64l125 22-67 35z" fill="#ad52381a" stroke-dasharray="5 5"/>
+            <path d="m34 86 126 24M56 75l126 23M51 103l71-31M95 113l69-34" opacity=".45"/>
+            <g stroke-width="3" transform="rotate(-12 106 52)"><rect x="79" y="7" width="50" height="81" rx="7" fill="#faedd8"/><path d="M98 14h11m-11 66h11"/></g>
+            <path d="m46 33 6-9m-6 9 10 4m-10-4q9-4 20-7M144 24q16 2 30 13l-4-11m4 11-11 2" stroke-width="2.7"/>
+          </g>
+        </svg>
+        <h2 id="board-title">先掃描平面</h2>
+        <p id="board-tip"></p>
+        <p id="availability" role="status">正在確認裝置能否開啟實景 AR…</p>
+        <button class="primary" id="launch" hidden><svg><use href="#scan"/></svg>開始掃描平面</button>
+        <button class="primary" id="open-camera" hidden><svg><use href="#camera-icon"/></svg>開啟相機導覽</button>
+        <button class="link" id="preview">開啟 3D 導覽<svg><use href="#next"/></svg></button>
+        <a rel="ar" href="assets/ship.usdz" id="quicklook" class="link" aria-label="系統 AR 放置（可縮放，無換位）" hidden><img src="assets/junk.svg" alt=""></a>
+      </div>
+    </section>
+    <section id="voyage" class="screen dark" hidden aria-label="商船導覽">
+      <img id="shore" src="assets/shore.webp" hidden alt="">
+      <video id="world" autoplay playsinline muted hidden></video>
+      <canvas id="sea" aria-label="三桅商船，可拖曳環顧及縮放" tabindex="0"></canvas>
+      <div id="overlay">
+        <div class="tools">
+          <button class="float" id="exit"><svg><use href="#back"/></svg>返回港口</button>
+          <button id="change-mode" class="float" hidden><svg><use href="#box"/></svg>3D 導覽</button>
+          <button class="float" id="reposition" hidden><svg><use href="#reset"/></svg><span>重設視角</span></button>
+        </div>
+        <div class="station" hidden><svg><use href="#flag"/></svg><span id="current-place"></span></div>
+        <div class="scene-bottom">
+          <div class="hud"><img class="mascot" alt=""><span id="information" role="status">正在載入商船…</span></div>
+          <button class="primary" id="place" disabled hidden>停泊於此</button>
+          <div id="size-control" hidden>
+            <label for="ship-size">船隻大小 <output id="percentage" for="ship-size">100%</output></label>
+            <input id="ship-size" type="range" min="5" max="200" step="5" value="100">
+            <button id="actual-size" aria-label="恢復原尺寸"><svg><use href="#reset"/></svg>原尺寸</button>
+          </div>
+          <nav id="views" aria-label="選擇看船位置" hidden>
+            <button data-view="port"><svg viewBox="0 0 32 26"><use href="#pier"/></svg>右舷外</button>
+            <button data-view="deck"><svg viewBox="0 0 32 26"><use href="#deck"/></svg>甲板</button>
+            <button data-view="bow"><svg viewBox="0 0 32 26"><use href="#bow"/></svg>船首</button>
+            <button data-view="stern"><svg viewBox="0 0 32 26"><use href="#helm"/></svg>船尾</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="manual" class="paper" aria-labelledby="manual-title">
+    <button class="close" aria-label="關閉"><svg><use href="#x"/></svg></button>
+    <h2 id="manual-title">遊玩說明</h2>
+    <ol>
+      <li><b>找到發照官</b>開啟相機，對準現場的發照官圖卡。手邊沒有圖卡，也能選「免掃描體驗」。</li>
+      <li><b>聲請渡照</b>在照單題寫一至四個漢字，點「落款用印」。回港後可從「我的照單」查看或下載。</li>
+      <li><b>登船看海</b>從右舷外看船，點下方按鈕登上甲板、船首或船尾。調整大小會回到船外，點「原尺寸」即可再換位。</li>
+    </ol>
+    <button class="outline" id="show-card"><svg><use href="#portrait"/></svg>查看發照官圖卡</button>
+    <button id="reset-game" class="link" hidden>清除本機照單，重新遊玩</button>
+  </dialog>
+  <dialog id="card" class="paper" aria-labelledby="card-title">
+    <button class="close" aria-label="關閉"><svg><use href="#x"/></svg></button>
+    <h2 id="card-title">發照官圖卡</h2>
+    <img alt="供手機掃描的海口發照官">
+    <p>請用另一部裝置顯示，或印出圖卡，再以遊戲中的相機掃描。</p>
+    <a class="outline" download="發照官圖卡.webp">下載圖卡</a>
+  </dialog>
+  <dialog id="confirm" class="paper" aria-labelledby="clear-title">
+    <h2 id="clear-title">重新遊玩？</h2>
+    <p>這會刪除此瀏覽器儲存的姓名與照單。下次登船前，需再次聲請渡照。</p>
+    <div class="choice"><button class="outline close-reset">取消</button><button class="primary" id="clear">刪除照單</button></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <script src="app.js?v=1294f80bde" defer></script>
+</body>
+</html>
