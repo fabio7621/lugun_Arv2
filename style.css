@@ -1,5 +1,5 @@
-@font-face{font-family:Harbour;src:url("assets/ming.woff2?v=9feb646293") format("woff2");font-weight:400 800;font-display:swap}
-@font-face{font-family:ComicTC;src:url("assets/comic.woff2?v=ed4f1609e0") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Harbour;src:url("assets/ming.woff2?v=e58b14479b") format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:ComicTC;src:url("assets/comic.woff2?v=b2b2d26ea5") format("woff2");font-weight:100 900;font-display:swap}
 :root{
   --ink:#1e1c1c;--red:#c82f1e;--rust:#a32718;--gold:#ffca38;--paper:#fff1d6;--ivory:#fff9e9;
   --cover:url("assets/cover.webp");--ocean:url("assets/ocean.webp");
@@ -145,9 +145,15 @@ h1 img{width:90%;height:auto;opacity:.94}
 .instructions{max-width:26em;gap:1em}
 .plane{width:min(48vw,185px);height:auto;color:var(--ink)}
 #availability{font-size:.96rem;letter-spacing:.02em;color:#78452a}
-#quicklook img{width:1.8em;filter:brightness(0) invert(1)}
+#quicklook img{width:1.8em}
+#quicklook.primary img{filter:brightness(0) invert(1)}
 #quicklook:before{content:attr(aria-label);order:1}
-.instructions .link+.link{margin-top:-.62em}
+.other-tours{display:flex;align-items:center;justify-content:center;gap:1.75em}
+.instructions .outline{font-size:.93rem;padding:.46em 1em}
+.instructions .primary{min-width:13em}
+.instructions .plane{width:min(42vw,21svh,185px)}
+#tracking-note{border-left:1.5px solid currentColor;padding-left:.72em;letter-spacing:.03em;font-size:.79em}
+.station.caution{color:var(--ivory);background:var(--rust)}
 /* Keep all controls in the same overlay for WebXR and web camera. */
 #sea{touch-action:none;outline:0}
 #overlay{

@@ -7,7 +7,7 @@
   <title>鹿港渡海記｜渡海來臺</title>
   <meta name="description" content="從泉州蚶江啟程，向發照官聲請渡臺照單，登上三桅商船，探訪臺灣鹿仔港。">
   <link rel="icon" href="assets/junk.svg">
-  <link rel="stylesheet" href="style.css?v=4dcd79abb2">
+  <link rel="stylesheet" href="style.css?v=a0a4e79ea8">
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -101,10 +101,13 @@
         <h2 id="board-title">先掃描平面</h2>
         <p id="board-tip"></p>
         <p id="availability" role="status">正在確認裝置能否開啟實景 AR…</p>
-        <button class="primary" id="launch" hidden><svg><use href="#scan"/></svg>開始掃描平面</button>
-        <a rel="ar" href="assets/ship.usdz" id="quicklook" class="primary" aria-label="系統 AR 掃描地面" hidden><img src="assets/junk.svg" alt=""></a>
-        <button class="primary" id="open-camera" hidden><svg><use href="#camera-icon"/></svg>開啟相機導覽</button>
-        <button class="link" id="preview">開啟 3D 導覽<svg><use href="#next"/></svg></button>
+        <button class="primary" id="launch" hidden><svg><use href="#scan"/></svg>走動看船 AR</button>
+        <button class="primary" id="open-walk" hidden><svg><use href="#scan"/></svg>走動看船 AR</button>
+        <a rel="ar" href="assets/ship.usdz" id="quicklook" class="outline" aria-label="系統 AR 看船（無換位）" hidden><img src="assets/junk.svg" alt=""></a>
+        <div class="other-tours">
+          <button class="link" id="open-camera" hidden><svg><use href="#camera-icon"/></svg>原地導覽</button>
+          <button class="link" id="preview"><svg><use href="#box"/></svg>3D 導覽</button>
+        </div>
       </div>
     </section>
     <section id="voyage" class="screen dark" hidden aria-label="商船導覽">
@@ -117,7 +120,7 @@
           <button id="change-mode" class="float" hidden><svg><use href="#box"/></svg>3D 導覽</button>
           <button class="float" id="reposition" hidden><svg><use href="#reset"/></svg><span>重設視角</span></button>
         </div>
-        <div class="station" hidden><svg><use href="#flag"/></svg><span id="current-place"></span></div>
+        <div class="station" hidden><svg><use href="#flag"/></svg><span id="current-place"></span><small id="tracking-note" hidden></small></div>
         <div id="alignment" hidden>
           <div class="alignment-title"><svg><use href="#scan"/></svg><span id="alignment-label"></span></div>
           <div id="alignment-meter" role="progressbar" aria-label="定位進度" aria-valuemin="0" aria-valuemax="100"><i></i></div>
@@ -142,7 +145,7 @@
             <button id="actual-size" aria-label="恢復原尺寸"><svg><use href="#reset"/></svg>原尺寸</button>
           </div>
           <nav id="views" aria-label="選擇看船位置" hidden>
-            <button data-view="port"><svg viewBox="0 0 32 26"><use href="#pier"/></svg>右舷外</button>
+            <button data-view="port"><svg viewBox="0 0 32 26"><use href="#pier"/></svg><span>右舷外</span></button>
             <button data-view="deck"><svg viewBox="0 0 32 26"><use href="#deck"/></svg>甲板</button>
             <button data-view="bow"><svg viewBox="0 0 32 26"><use href="#bow"/></svg>船首</button>
             <button data-view="stern"><svg viewBox="0 0 32 26"><use href="#helm"/></svg>船尾</button>
@@ -157,7 +160,7 @@
     <ol>
       <li><b>找到發照官</b>開啟相機，對準現場的發照官圖卡。手邊沒有圖卡，也能選「免掃描體驗」。</li>
       <li><b>聲請渡照</b>在照單題寫一至四個漢字，點「落款用印」。回港後可從「我的照單」查看或下載。</li>
-      <li><b>登船看海</b>實景 AR 先掃地面。想換位可用網頁 AR 或相機導覽，從右舷外看船。調整大小後，點「原尺寸」即可再換位。</li>
+      <li><b>登船看海</b>選「走動看船 AR」，左右掃過地面，停穩後點「停泊於此」。從右舷外沿船走，留意腳下。換到甲板後點「回岸邊」回到你現在的位置。縮放後仍可走動，點「原尺寸」再換位。</li>
     </ol>
     <button class="outline" id="show-card"><svg><use href="#portrait"/></svg>查看發照官圖卡</button>
     <button id="reset-game" class="link" hidden>清除本機照單，重新遊玩</button>
@@ -175,6 +178,6 @@
     <div class="choice"><button class="outline close-reset">取消</button><button class="primary" id="clear">刪除照單</button></div>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <script src="app.js?v=7f2aa5ff50" defer></script>
+  <script src="app.js?v=8310ff72b3" defer></script>
 </body>
 </html>
