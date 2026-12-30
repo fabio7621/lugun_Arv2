@@ -7,7 +7,7 @@
   <title>鹿港渡海記｜渡海來臺</title>
   <meta name="description" content="從泉州蚶江啟程，向發照官聲請渡臺照單，登上三桅商船，探訪臺灣鹿仔港。">
   <link rel="icon" href="assets/junk.svg">
-  <link rel="stylesheet" href="style.css?v=a0a4e79ea8">
+  <link rel="stylesheet" href="style.css?v=76f26c46de">
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -117,7 +117,7 @@
       <div id="overlay">
         <div class="tools">
           <button class="float" id="exit"><svg><use href="#back"/></svg>返回港口</button>
-          <button id="change-mode" class="float" hidden><svg><use href="#box"/></svg>3D 導覽</button>
+          <button id="change-mode" class="float" hidden><svg><use href="#box"/></svg><span>3D 導覽</span></button>
           <button class="float" id="reposition" hidden><svg><use href="#reset"/></svg><span>重設視角</span></button>
         </div>
         <div class="station" hidden><svg><use href="#flag"/></svg><span id="current-place"></span><small id="tracking-note" hidden></small></div>
@@ -160,7 +160,7 @@
     <ol>
       <li><b>找到發照官</b>開啟相機，對準現場的發照官圖卡。手邊沒有圖卡，也能選「免掃描體驗」。</li>
       <li><b>聲請渡照</b>在照單題寫一至四個漢字，點「落款用印」。回港後可從「我的照單」查看或下載。</li>
-      <li><b>登船看海</b>選「走動看船 AR」，左右掃過地面，停穩後點「停泊於此」。從右舷外沿船走，留意腳下。換到甲板後點「回岸邊」回到你現在的位置。縮放後仍可走動，點「原尺寸」再換位。</li>
+      <li><b>登船看海</b>選「走動看船 AR」，對準地面，拿穩一下。金色船標出現時點一下就能停泊。從右舷外沿船走，留意腳下。點「回岸邊」回到你所在的位置。縮放後仍可走動，點「原尺寸」再換位。</li>
     </ol>
     <button class="outline" id="show-card"><svg><use href="#portrait"/></svg>查看發照官圖卡</button>
     <button id="reset-game" class="link" hidden>清除本機照單，重新遊玩</button>
@@ -178,6 +178,6 @@
     <div class="choice"><button class="outline close-reset">取消</button><button class="primary" id="clear">刪除照單</button></div>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <script src="app.js?v=8310ff72b3" defer></script>
+  <script src="app.js?v=2adbd852ef" defer></script>
 </body>
 </html>

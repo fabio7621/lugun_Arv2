@@ -1,5 +1,5 @@
-@font-face{font-family:Harbour;src:url("assets/ming.woff2?v=e58b14479b") format("woff2");font-weight:400 800;font-display:swap}
-@font-face{font-family:ComicTC;src:url("assets/comic.woff2?v=b2b2d26ea5") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Harbour;src:url("assets/ming.woff2?v=ac7a321f88") format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:ComicTC;src:url("assets/comic.woff2?v=e1add5bac3") format("woff2");font-weight:100 900;font-display:swap}
 :root{
   --ink:#1e1c1c;--red:#c82f1e;--rust:#a32718;--gold:#ffca38;--paper:#fff1d6;--ivory:#fff9e9;
   --cover:url("assets/cover.webp");--ocean:url("assets/ocean.webp");
@@ -189,6 +189,8 @@ h1 img{width:90%;height:auto;opacity:.94}
 .place-actions{display:flex;align-items:center;justify-content:center;gap:1rem;padding-bottom:4px}
 #manual-place{font-size:.9rem}
 #place{min-width:8em}
+#overlay:is([data-mode="walk"],[data-mode="xr"]) .place-actions #place{width:min(100%,19rem)}
+#overlay:is([data-mode="walk"],[data-mode="xr"]) .place-actions{margin-top:5px}
 #alignment{
   margin-top:16px;background:var(--ivory);padding:9px 17px 12px;
   border:2px solid var(--ink);box-shadow:3px 4px var(--ink);border-radius:4px;
@@ -209,7 +211,7 @@ h1 img{width:90%;height:auto;opacity:.94}
 #sweep-cue svg{display:block;width:148px;height:70px;stroke:var(--gold);stroke-width:3px;filter:drop-shadow(1px 2px 1px #1e1710)}
 #sweep-cue g{transform-origin:50% 87%;animation:sweep-phone 1.8s ease-in-out infinite alternate}
 @keyframes sweep-phone{from{transform:translateX(-8px) rotate(-16deg)}to{transform:translateX(8px) rotate(16deg)}}
-#moor-target{width:48px;height:48px;border:2px solid var(--ink);border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #fff8df,1px 3px 5px #23191599}
+#moor-target{width:64px;height:64px;border:3px solid var(--ink);border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #fff8df,2px 4px 8px #23191599}
 #moor-target svg{width:1.8rem;height:1.8rem;stroke-width:2.2}
 #views,#size-control{border:2.5px solid var(--ink);box-shadow:3px 4px 0 var(--ink);border-radius:4px;background-color:var(--ivory)}
 #views{display:grid;grid-template-columns:repeat(4,1fr);isolation:isolate;overflow:hidden}
