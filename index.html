@@ -7,7 +7,7 @@
   <title>鹿港渡海記｜渡海來臺</title>
   <meta name="description" content="從泉州蚶江啟程，向發照官聲請渡臺照單，登上三桅商船，探訪臺灣鹿仔港。">
   <link rel="icon" href="assets/junk.svg">
-  <link rel="stylesheet" href="style.css?v=5479bfad03">
+  <link rel="stylesheet" href="style.css?v=1df0341bb6">
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -90,23 +90,43 @@
       <button class="back" data-home><svg><use href="#back"/></svg>返回港口</button>
       <div class="instructions">
         <div class="date"><svg><use href="#flag"/></svg>登船準備</div>
-        <svg class="plane" viewBox="0 0 220 130" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 96 80 64l125 22-67 35z" fill="#ad52381a" stroke-dasharray="5 5"/>
-            <path d="m34 86 126 24M56 75l126 23M51 103l71-31M95 113l69-34" opacity=".45"/>
-            <g stroke-width="3" transform="rotate(-12 106 52)"><rect x="79" y="7" width="50" height="81" rx="7" fill="#faedd8"/><path d="M98 14h11m-11 66h11"/></g>
-            <path d="M38 76Q38 39 60 20m-15 2 15-2 1 15M151 20q23 19 23 56m-12-12 12 12 10-14" stroke-width="3"/>
-          </g>
-        </svg>
-        <h2 id="board-title">先掃描平面</h2>
-        <p id="board-tip"></p>
-        <p id="availability" role="status">正在確認裝置能否開啟實景 AR…</p>
-        <button class="primary" id="open-xr8" hidden disabled><svg><use href="#scan"/></svg><span>準備 8th Wall…</span></button>
-        <div class="alt-tracking" hidden>
-          <button class="outline" id="launch" hidden>裝置 AR</button>
-          <button class="outline" id="open-walk" hidden>地面估算</button>
-          <a rel="ar" href="assets/ship.usdz" id="quicklook" class="outline" aria-label="系統 AR" hidden><img src="assets/junk.svg" alt=""></a>
+        <h2 id="board-title">從哪一側看船？</h2>
+        <div id="side-picker" role="group" aria-label="選擇起始位置" data-selected="starboard">
+          <button data-side="port" aria-pressed="false"><svg aria-hidden="true"><use href="#check"/></svg>左舷</button>
+          <div class="ship-plan" aria-hidden="true">
+            <span>船首</span>
+            <svg viewBox="0 0 144 185">
+              <g stroke="#457477" stroke-width="2" opacity=".75">
+                <path d="M27 52q7-6 14-16M13 59l9-3M20 63l11-3M123 42l-13-7m7 12 11 6M115 62l22 4M30 132l-19 3m13 6 11-3m-8 13 12-5M108 129l23 5m-21 4 9 4m-11 5 20 9"/>
+                <path d="M51 27Q28 59 33 106m5 15 4 20M97 27q20 31 14 77m-6 18-4 16" stroke-width="1.5" stroke-dasharray="13 6"/>
+              </g>
+              <g stroke="#372019" stroke-linejoin="round">
+                <path d="M72 6Q30 50 50 156L55 170H89L94 156Q114 50 72 6Z" stroke="none" fill="#467375" opacity=".24" transform="translate(4,5)"/>
+                <path d="M72 4Q31 39 49 153L54 170H90L95 153Q113 39 72 4Z" fill="#b73e23" stroke-width="3"/>
+                <path d="M72 13Q39 47 54 151L58 164H86L90 151Q105 47 72 13Z" fill="#f0b561"/>
+                <path d="M62 36Q53 76 61 151M82 36Q91 76 83 151M68 28l-1 119m9-119 1 119M55 66h35m-36 41h36" stroke="#a15a28" stroke-width="1.3"/>
+                <path d="M59 33h26L72 13Z" fill="#1e635c"/>
+                <path d="M58 78h28v22H58zM55 137h34l-3 20H58Z" fill="#9a4625"/>
+                <path d="M62 82h20v14H62ZM59 141h26m-24 5h22m-21 5h20" stroke="#ffce7e" stroke-width="2"/>
+                <path d="m40 49 62 9-2 9-60-10ZM36 111l73 7-1 10-74-8Z" fill="#fff3cf" stroke-width="2.5"/>
+                <path d="m42 53 57 9m-61 54 68 7" stroke="#cd5b26" stroke-width="2.6"/>
+                <circle cx="72" cy="58" r="4" fill="#facc61"/><circle cx="72" cy="119" r="4" fill="#facc61"/>
+                <path d="M68 170v9h8v-9" fill="#8b502c" stroke-width="2.5"/>
+              </g>
+              <g class="shore-pin" stroke-width="2.5">
+                <path d="M142 91H112" stroke-dasharray="3 5"/>
+                <circle cx="122" cy="91" r="11" fill="#fffcf0"/>
+                <circle cx="122" cy="91" r="6" fill="#c82f1e" stroke="none"/>
+              </g>
+            </svg>
+          </div>
+          <button data-side="starboard" aria-pressed="true"><svg aria-hidden="true"><use href="#check"/></svg>右舷</button>
         </div>
+        <p id="start-distance" aria-live="polite">從右舷外約 2.5 公尺處看原尺寸商船</p>
+        <p id="board-tip"></p>
+        <p id="availability" role="status" hidden></p>
+        <button class="primary" id="launch" hidden disabled><svg><use href="#scan"/></svg><span>準備中…</span></button>
+        <a rel="ar" href="assets/ship.usdz" id="quicklook" class="outline" aria-label="用系統開啟船模" hidden><img src="assets/junk.svg" alt=""></a>
         <div class="other-tours">
           <button class="link" id="open-camera" hidden><svg><use href="#camera-icon"/></svg>原地導覽</button>
           <button class="link" id="preview"><svg><use href="#box"/></svg>3D 導覽</button>
@@ -128,6 +148,10 @@
           <div class="alignment-title"><svg><use href="#scan"/></svg><span id="alignment-label"></span></div>
           <div id="alignment-meter" role="progressbar" aria-label="定位進度" aria-valuemin="0" aria-valuemax="100"><i></i></div>
         </div>
+        <div id="scan-side" role="group" aria-label="停泊時站在哪一側" hidden>
+          <button data-berth="port">左舷</button>
+          <button data-berth="starboard">右舷</button>
+        </div>
         <div id="level" aria-hidden="true" hidden><span></span><i></i></div>
         <div id="sweep-cue" hidden aria-hidden="true">
           <svg viewBox="0 0 142 64">
@@ -140,6 +164,7 @@
         <div class="scene-bottom">
           <div class="hud"><img class="mascot" alt=""><span id="information" role="status">正在載入商船…</span></div>
           <div class="place-actions" hidden>
+            <button class="float" id="retry-tracking" hidden>重新定位</button>
             <button class="float" id="manual-place" hidden>手動對準</button>
             <button class="primary" id="place" disabled hidden>停泊於此</button>
           </div>
@@ -164,7 +189,7 @@
     <ol>
       <li><b>找到發照官</b>開啟相機，對準現場的發照官圖卡。手邊沒有圖卡，也能選「免掃描體驗」。</li>
       <li><b>聲請渡照</b>在照單題寫一至四個漢字，點「落款用印」。回港後可從「我的照單」查看或下載。</li>
-      <li><b>登船看海</b>選「8th Wall・走動看船」，對準地面，輕輕把手機往前伸再收回。點金色船標，抬起手機看右舷。沿船走時留意腳下。點「回岸邊」回到你所在的位置。縮放後仍可走動，點「原尺寸」再換位。</li>
+      <li><b>登船看海</b>選左舷或右舷，按「走動看船 AR」。對準地面，看到金色船標再點一下，抬起手機看船。沿船走時留意腳下。點「回岸邊」回到你所在的位置。縮放後仍可走動，點「原尺寸」再換位。</li>
     </ol>
     <small class="xr-license" hidden>XR Engine © 2026 Niantic Spatial, Inc. 依 <a href="https://github.com/8thwall/engine/blob/main/LICENSE" target="_blank" rel="noopener">XR Engine 授權及免責聲明</a>使用。</small>
     <button class="outline" id="show-card"><svg><use href="#portrait"/></svg>查看發照官圖卡</button>
@@ -183,6 +208,6 @@
     <div class="choice"><button class="outline close-reset">取消</button><button class="primary" id="clear">刪除照單</button></div>
   </dialog>
   <div id="toast" role="status" hidden></div>
-  <script src="app.js?v=ef3b801526" defer></script>
+  <script src="app.js?v=c357fa9a4b" defer></script>
 </body>
 </html>

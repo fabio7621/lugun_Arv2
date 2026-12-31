@@ -1,5 +1,5 @@
-@font-face{font-family:Harbour;src:url("assets/ming.woff2?v=f84bf82e3e") format("woff2");font-weight:400 800;font-display:swap}
-@font-face{font-family:ComicTC;src:url("assets/comic.woff2?v=cf9072ac34") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Harbour;src:url("assets/ming.woff2?v=29aa239f42") format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:ComicTC;src:url("assets/comic.woff2?v=ce8d041008") format("woff2");font-weight:100 900;font-display:swap}
 :root{
   --ink:#1e1c1c;--red:#c82f1e;--rust:#a32718;--gold:#ffca38;--paper:#fff1d6;--ivory:#fff9e9;
   --cover:url("assets/cover.webp");--ocean:url("assets/ocean.webp");
@@ -143,20 +143,50 @@ h1 img{width:90%;height:auto;opacity:.94}
 .script h2{font-size:clamp(2rem,3.2vw,3.8rem);margin:.43em 0 .47em;transform:rotate(-2deg)}
 .script p{font-size:clamp(1rem,1.32vw,1.4rem);line-height:1.72;margin-bottom:1.75em;padding:1.35em 1.8em}
 #papers iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}
-.instructions{max-width:26em;gap:1em}
-#board-tip,#availability{text-wrap:balance}
-.plane{width:min(48vw,185px);height:auto;color:var(--ink)}
-#availability{font-size:.96rem;letter-spacing:.02em;color:#78452a}
+.instructions{width:min(100%,26rem);gap:1em}
+#board-title{font-size:clamp(1.65rem,6.5vw,2rem);letter-spacing:.045em}
+#board-tip,#availability,#start-distance{text-wrap:balance;line-height:1.55;letter-spacing:.018em}
+#start-distance{font-size:clamp(.94rem,4vw,1.09rem);font-weight:800}
+#board-tip{font-size:.92em;margin-top:-.43rem;color:#764327}
+#availability{font-size:.94rem;color:var(--rust);font-weight:800}
+#side-picker{
+  display:grid;grid-template-columns:1fr minmax(0,42%) 1fr;align-items:center;
+  width:100%;max-width:23rem;isolation:isolate
+}
+.ship-plan{grid-column:2;grid-row:1;text-align:center;color:var(--ink)}
+.ship-plan span{display:block;font-size:.78rem;letter-spacing:.13em;font-weight:900;color:#71452c}
+.ship-plan>svg{display:block;width:100%;height:clamp(122px,23svh,192px)}
+.ship-plan .shore-pin{transform-origin:center}
+#side-picker[data-selected=port] .shore-pin{transform:scaleX(-1)}
+#side-picker button,#scan-side button{
+  min-height:46px;background:var(--ivory);border:2px solid var(--ink);font-weight:900;gap:.36em
+}
+#side-picker button{
+  transform:skew(-5deg);border-radius:4px;box-shadow:2px 3px var(--ink);
+  font-size:clamp(.94rem,4.35vw,1.22rem);padding:.52em .18em
+}
+#side-picker button svg{width:1em;height:1em;stroke-width:4;border:1.6px solid;border-radius:50%}
+#side-picker [aria-pressed=false] use{visibility:hidden}
+#side-picker [aria-pressed=true],#scan-side [aria-pressed=true]{background:var(--dots),var(--gold)}
+#side-picker [aria-pressed=true] svg{color:var(--ivory);background:var(--ink);border-color:var(--ink)}
+#side-picker button:active{translate:1px 2px;box-shadow:1px 1px var(--ink)}
+#launch{margin-top:.25rem;width:min(100%,17rem);min-height:54px;gap:.65em;font-size:1.15rem}
+#scan-side{
+  display:flex;margin-top:12px;box-shadow:2px 3px var(--ink);border-radius:4px;overflow:hidden;flex-shrink:0
+}
+#scan-side button{min-width:76px;padding:.3em .85em}
+#scan-side button+button{border-left:0}
+#scan-side [aria-pressed=true]:before{
+  content:"";width:.53em;height:.27em;border-left:2.5px solid;border-bottom:2.5px solid;transform:translateY(-.1em) rotate(-45deg)
+}
 #quicklook img{width:1.8em}
 #quicklook.primary img{filter:brightness(0) invert(1)}
 #quicklook:before{content:attr(aria-label);order:1}
 .other-tours{display:flex;align-items:center;justify-content:center;gap:1.75em}
-.alt-tracking{display:flex;align-items:center;justify-content:center;gap:.8em;flex-wrap:wrap}
 .xr-license{display:block;line-height:1.45;margin-bottom:1.15em;font-size:.78rem;color:#67432e}
 .xr-license a{display:inline;white-space:normal;text-decoration:underline;letter-spacing:normal}
 .instructions .outline{font-size:.93rem;padding:.46em 1em}
 .instructions .primary{min-width:13em}
-.instructions .plane{width:min(42vw,21svh,185px)}
 #tracking-note{border-left:1.5px solid currentColor;padding-left:.72em;letter-spacing:.03em;font-size:.79em}
 .station.caution{color:var(--ivory);background:var(--rust)}
 /* Keep all controls in the same overlay for WebXR and web camera. */
@@ -338,7 +368,7 @@ dialog .link{display:flex;margin:10px auto 0;font-size:.88rem}
   .script p{font-size:.97rem;line-height:1.6;margin-bottom:1.29em;padding:1.08em 1.85em}
   .script p:before,.script p:after{left:15%;top:-.91em;transform:rotate(74deg)}
   .script p:after{transform:translate(.13em,.32em) rotate(74deg) scale(.8)}
-  .instructions{max-width:92%;gap:.85em}
+  .instructions{gap:clamp(.58rem,1.9svh,1.1rem)}
   .tools .float{font-size:.88rem}
   #overlay{padding-bottom:calc(15px + var(--bottom))}
   .station{position:static;align-self:flex-start;margin-top:15px;font-size:.89rem;padding:.33em .75em}
@@ -367,6 +397,10 @@ dialog .link{display:flex;margin:10px auto 0;font-size:.88rem}
   #size-control{font-size:.79rem}
 }
 @media(max-height:635px) and (orientation:portrait){
+  #boarding{padding-block:calc(60px + var(--safe)) calc(18px + var(--bottom))}
+  .ship-plan>svg{height:20svh}
+  #launch{min-height:48px}
+  #scan-side{margin-top:7px}
   .start .primary{font-size:1rem;min-height:44px;padding-block:.42em}
   .start{bottom:calc(4px + var(--bottom))}
   .sidekick{bottom:calc(104px + var(--bottom))}
@@ -378,6 +412,7 @@ dialog .link{display:flex;margin:10px auto 0;font-size:.88rem}
   #views button{padding-block:.27em}
 }
 @media(max-height:590px) and (orientation:landscape){
+  #scan-side{align-self:flex-start;position:absolute;left:4%;top:calc(72px + var(--safe))}
   #home{min-height:375px;--bar:52px;--column:min(37%,73vh);--left:calc(21% - var(--column)/2)}
   .masthead{height:var(--bar)}.brand{font-size:.98rem}
   .invitation{height:calc(var(--stage)*.43)}
