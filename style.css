@@ -1,5 +1,5 @@
-@font-face{font-family:Harbour;src:url("assets/ming.woff2?v=ac7a321f88") format("woff2");font-weight:400 800;font-display:swap}
-@font-face{font-family:ComicTC;src:url("assets/comic.woff2?v=e1add5bac3") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Harbour;src:url("assets/ming.woff2?v=f84bf82e3e") format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:ComicTC;src:url("assets/comic.woff2?v=cf9072ac34") format("woff2");font-weight:100 900;font-display:swap}
 :root{
   --ink:#1e1c1c;--red:#c82f1e;--rust:#a32718;--gold:#ffca38;--paper:#fff1d6;--ivory:#fff9e9;
   --cover:url("assets/cover.webp");--ocean:url("assets/ocean.webp");
@@ -116,7 +116,8 @@ h1 img{width:90%;height:auto;opacity:.94}
 .sidekick .speech{margin-left:.4em;transform:rotate(-4deg);font-size:clamp(.9rem,1.25vw,1.42rem);white-space:nowrap;animation:greeting .35s .35s backwards}
 /* Camera and the illustrated story scene */
 .dark{background:#172432;color:#fff6e4;position:fixed;inset:0;min-height:0;overflow:hidden}
-#feed,.shade,.finder,#sea,#overlay,#world{position:absolute;inset:0;width:100%;height:100%}
+#feed,.shade,.finder,#sea,#overlay,#world,#world-feed{position:absolute;inset:0;width:100%;height:100%}
+#world-feed{pointer-events:none}
 #feed,#world{object-fit:cover;object-position:center;pointer-events:none}
 .shade{background:linear-gradient(#19223172,transparent 20%,transparent 55%,#101a27d6 78%,#101a27fc)}
 .finder{display:grid;place-items:center;padding:calc(64px + var(--safe)) 0 calc(181px + var(--bottom))}
@@ -143,12 +144,16 @@ h1 img{width:90%;height:auto;opacity:.94}
 .script p{font-size:clamp(1rem,1.32vw,1.4rem);line-height:1.72;margin-bottom:1.75em;padding:1.35em 1.8em}
 #papers iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}
 .instructions{max-width:26em;gap:1em}
+#board-tip,#availability{text-wrap:balance}
 .plane{width:min(48vw,185px);height:auto;color:var(--ink)}
 #availability{font-size:.96rem;letter-spacing:.02em;color:#78452a}
 #quicklook img{width:1.8em}
 #quicklook.primary img{filter:brightness(0) invert(1)}
 #quicklook:before{content:attr(aria-label);order:1}
 .other-tours{display:flex;align-items:center;justify-content:center;gap:1.75em}
+.alt-tracking{display:flex;align-items:center;justify-content:center;gap:.8em;flex-wrap:wrap}
+.xr-license{display:block;line-height:1.45;margin-bottom:1.15em;font-size:.78rem;color:#67432e}
+.xr-license a{display:inline;white-space:normal;text-decoration:underline;letter-spacing:normal}
 .instructions .outline{font-size:.93rem;padding:.46em 1em}
 .instructions .primary{min-width:13em}
 .instructions .plane{width:min(42vw,21svh,185px)}
@@ -189,8 +194,8 @@ h1 img{width:90%;height:auto;opacity:.94}
 .place-actions{display:flex;align-items:center;justify-content:center;gap:1rem;padding-bottom:4px}
 #manual-place{font-size:.9rem}
 #place{min-width:8em}
-#overlay:is([data-mode="walk"],[data-mode="xr"]) .place-actions #place{width:min(100%,19rem)}
-#overlay:is([data-mode="walk"],[data-mode="xr"]) .place-actions{margin-top:5px}
+#overlay:not([data-mode="camera"]) .place-actions #place{width:min(100%,19rem)}
+#overlay:not([data-mode="camera"]) .place-actions{margin-top:5px}
 #alignment{
   margin-top:16px;background:var(--ivory);padding:9px 17px 12px;
   border:2px solid var(--ink);box-shadow:3px 4px var(--ink);border-radius:4px;
@@ -210,6 +215,9 @@ h1 img{width:90%;height:auto;opacity:.94}
 #moor-target,#sweep-cue{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 #sweep-cue svg{display:block;width:148px;height:70px;stroke:var(--gold);stroke-width:3px;filter:drop-shadow(1px 2px 1px #1e1710)}
 #sweep-cue g{transform-origin:50% 87%;animation:sweep-phone 1.8s ease-in-out infinite alternate}
+#overlay[data-mode="world"] .sideways,#overlay:not([data-mode="world"]) .extend{display:none}
+#overlay[data-mode="world"] #sweep-cue g{transform-origin:center;animation-name:extend-phone;animation-duration:1.25s}
+@keyframes extend-phone{from{transform:translateY(5px)}to{transform:translateY(-10px) scale(.72)}}
 @keyframes sweep-phone{from{transform:translateX(-8px) rotate(-16deg)}to{transform:translateX(8px) rotate(16deg)}}
 #moor-target{width:64px;height:64px;border:3px solid var(--ink);border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #fff8df,2px 4px 8px #23191599}
 #moor-target svg{width:1.8rem;height:1.8rem;stroke-width:2.2}
